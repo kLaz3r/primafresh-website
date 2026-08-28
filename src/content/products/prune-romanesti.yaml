@@ -1,0 +1,12 @@
+name: Prune românești
+category: fructe
+description: Prune românești, zemoase și dulci, din producție locală. Perfecte proaspete sau pentru gemuri, compoturi și prăjituri.
+price: "7,00"
+unit: kg
+origin: România
+local: false
+seasonal: true
+availability: Sezonier
+featured: false
+image: ../../assets/products/prune.jpeg
+gallery: []

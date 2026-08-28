@@ -1,0 +1,20 @@
+---
+interface Props {
+	variant?: 'local' | 'seasonal' | 'offer' | 'new' | 'out';
+	class?: string;
+}
+
+const { variant = 'local', class: className = '' } = Astro.props;
+
+const styles: Record<string, string> = {
+	local: 'bg-lime text-lime-foreground',
+	seasonal: 'bg-primary text-primary-foreground',
+	offer: 'bg-lime text-lime-foreground',
+	new: 'bg-secondary text-primary border border-border',
+	out: 'bg-muted text-muted-foreground',
+};
+---
+
+<span class={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide ${styles[variant]} ${className}`}>
+	<slot />
+</span>

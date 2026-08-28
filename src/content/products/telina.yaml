@@ -1,0 +1,12 @@
+name: Țelină
+category: legume
+description: Țelină proaspătă, aromatică, perfectă pentru ciorbe, supe, salate și sucuri naturale.
+price: "5,00"
+unit: bucată
+origin: România
+local: false
+seasonal: false
+availability: Disponibil
+featured: false
+image: ../../assets/products/telina.jpeg
+gallery: [../../assets/products/telina2.jpeg]

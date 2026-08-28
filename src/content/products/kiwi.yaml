@@ -1,0 +1,12 @@
+name: Kiwi
+category: fructe
+description: Kiwi din import atent selecționat, bogat în vitamina C. Gustos proaspăt, în salate de fructe sau smoothie-uri.
+price: "8,50"
+unit: kg
+origin: Import
+local: false
+seasonal: false
+availability: Disponibil
+featured: false
+image: ../../assets/products/kiwi.jpeg
+gallery: []

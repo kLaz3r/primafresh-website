@@ -1,0 +1,86 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import FaqItem from '@/components/FaqItem.astro';
+import WhatsAppButton from '@/components/WhatsAppButton.astro';
+
+const faqs = [
+	{
+		q: 'Unde livrați?',
+		a: 'Livrăm în Bacău și în localitățile din apropiere. Pentru a verifica dacă putem livra la adresa ta, contactează-ne.',
+	},
+	{
+		q: 'În cât timp primesc comanda?',
+		a: 'Timpul de livrare depinde de adresă, disponibilitatea produselor și ora la care este plasată comanda. Îți comunicăm intervalul de livrare atunci când confirmăm comanda.',
+	},
+	{
+		q: 'Produsele sunt românești?',
+		a: 'Avem atât produse românești, cât și produse din import. Punem accent pe produsele locale atunci când sunt disponibile și potrivite ca sezon și calitate.',
+	},
+	{
+		q: 'Pot comanda prin WhatsApp?',
+		a: 'Da. Trimite-ne lista produselor și cantitățile dorite, iar noi îți confirmăm disponibilitatea și detaliile comenzii.',
+	},
+	{
+		q: 'Pot comanda pentru restaurant sau magazin?',
+		a: 'Da. Oferim soluții de aprovizionare pentru magazine, aprozare, restaurante și alte afaceri din HoReCa.',
+	},
+	{
+		q: 'Pot modifica o comandă?',
+		a: 'Dacă ai nevoie să modifici comanda, contactează-ne cât mai repede prin WhatsApp sau telefon.',
+	},
+	{
+		q: 'Pot primi factură?',
+		a: 'Da, pentru comenzile eligibile putem emite factură. Comunică-ne datele necesare atunci când plasezi comanda.',
+	},
+	{
+		q: 'Ce se întâmplă dacă un produs nu este disponibil?',
+		a: 'Te contactăm pentru a discuta o alternativă sau, în funcție de situație, ajustăm comanda.',
+	},
+];
+---
+
+<Layout
+	title="Întrebări frecvente · PrimaFresh"
+	description="Răspunsuri la întrebările frecvente despre livrare, produse și comenzi PrimaFresh în Bacău."
+>
+	<main>
+		<section class="border-b border-border bg-secondary">
+			<div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+				<nav class="text-xs font-medium text-muted-foreground" aria-label="Breadcrumb">
+					<ol class="flex items-center gap-1.5">
+						<li><a href="/" class="hover:text-primary">Acasă</a></li>
+						<li aria-hidden="true">/</li>
+						<li class="text-foreground">Întrebări frecvente</li>
+					</ol>
+				</nav>
+				<h1 class="mt-4 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+					Întrebări frecvente
+				</h1>
+				<p class="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+					Răspunsuri rapide la cele mai întâlnite întrebări despre livrare, produse și comenzi.
+				</p>
+			</div>
+		</section>
+
+		<section class="bg-white">
+			<div class="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:py-16 lg:px-8">
+				<div class="space-y-3">
+					{faqs.map((f) => (
+						<FaqItem question={f.q}>{f.a}</FaqItem>
+					))}
+				</div>
+
+				<div class="mt-12 rounded-2xl bg-secondary p-8 text-center sm:p-10">
+					<SectionHeading title="Mai ai întrebări?" align="center" />
+					<p class="mt-3 text-sm leading-relaxed text-muted-foreground">
+						Scrie-ne pe WhatsApp sau trimite-ne un email, răspundem cât mai repede.
+					</p>
+					<div class="mt-6 flex justify-center">
+						<WhatsAppButton source="faq" />
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+</Layout>

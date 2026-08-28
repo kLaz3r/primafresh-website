@@ -1,0 +1,500 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import { categories } from '@/data/categories';
+import { messages, mailtoLink, mail } from '@/lib/contact';
+import SectionHeading from '@/components/SectionHeading.astro';
+import ProductCard from '@/components/ProductCard.astro';
+import WhatsAppButton from '@/components/WhatsAppButton.astro';
+import FaqItem from '@/components/FaqItem.astro';
+import Icons from '@/components/Icons.astro';
+
+const products = (await getCollection('products')).sort((a, b) =>
+	a.data.name.localeCompare(b.data.name, 'ro')
+);
+const featured = products.filter((p) => p.data.featured).slice(0, 8);
+const sectionProducts = products.slice(0, 4);
+
+const heroImage = await import('../assets/products/capsuni2.jpeg').then((m) => m.default);
+const heroBackground = await import('../assets/products/mere-verzi.jpeg').then((m) => m.default);
+
+const trustPoints = [
+	{ icon: 'leaf', label: 'Produse locale și din import' },
+	{ icon: 'truck', label: 'Livrare la adresă' },
+	{ icon: 'check', label: 'Produse atent selecționate' },
+	{ icon: 'mappin', label: 'Bacău și împrejurimi' },
+];
+
+const trustCards = [
+	{
+		icon: 'leaf',
+		title: 'Proaspăt în fiecare zi',
+		text: 'Alegem produsele cu atenție, ca tu să primești ceea ce am alege și pentru noi.',
+	},
+	{
+		icon: 'truck',
+		title: 'Direct la ușa ta',
+		text: 'Comanzi prin WhatsApp sau email, iar noi ne ocupăm de pregătire și livrare.',
+	},
+	{
+		icon: 'store',
+		title: 'Local + import',
+		text: 'Susținem producătorii locali și completăm oferta cu produse atent selecționate din import.',
+	},
+	{
+		icon: 'shield',
+		title: 'Pentru acasă sau afacerea ta',
+		text: 'Comenzi pentru familie, magazine, restaurante și HoReCa.',
+	},
+];
+
+const why = [
+	{
+		icon: 'leaf',
+		title: 'Produse proaspete',
+		subtitle: 'Alegem zilnic ce este mai bun',
+		text: 'Selectăm fructele și legumele cu atenție, pentru ca produsele care ajung la tine să fie cât mai proaspete.',
+	},
+	{
+		icon: 'truck',
+		title: 'Livrare',
+		subtitle: 'Primești comanda fără drumuri la magazin',
+		text: 'Tu alegi ce ai nevoie, noi pregătim comanda și o livrăm direct la adresa ta.',
+	},
+	{
+		icon: 'store',
+		title: 'Produse locale',
+		subtitle: 'Susținem producătorii din România',
+		text: 'Când sezonul și disponibilitatea permit, alegem produse de la producători locali.',
+	},
+	{
+		icon: 'basket',
+		title: 'Sortiment variat',
+		subtitle: 'Local și din import',
+		text: 'Combinăm produsele românești cu produse atent selecționate din import pentru o ofertă variată pe tot parcursul anului.',
+	},
+	{
+		icon: 'phone',
+		title: 'Comandă simplă',
+		subtitle: 'WhatsApp sau email',
+		text: 'Alege varianta care ți se potrivește. Important este să fie simplu pentru tine.',
+	},
+];
+
+const steps = [
+	{ icon: 'basket', title: '01 Alegi produsele', text: 'Descoperă produsele disponibile pe site și notează ce îți dorești.' },
+	{ icon: 'phone', title: '02 Ne contactezi', text: 'Trimite-ne lista prin WhatsApp sau email.' },
+	{ icon: 'check', title: '03 Confirmăm comanda', text: 'Îți confirmăm disponibilitatea produselor, prețul și detaliile livrării.' },
+	{ icon: 'truck', title: '04 Livrăm la tine', text: 'Pregătim comanda și o livrăm direct la adresa indicată.' },
+];
+
+const faqs = [
+	{
+		q: 'Unde livrați?',
+		a: 'Livrăm în Bacău și în localitățile din apropiere. Pentru a verifica dacă putem livra la adresa ta, contactează-ne.',
+	},
+	{
+		q: 'În cât timp primesc comanda?',
+		a: 'Timpul de livrare depinde de adresă, disponibilitatea produselor și ora la care este plasată comanda. Îți comunicăm intervalul de livrare atunci când confirmăm comanda.',
+	},
+	{
+		q: 'Produsele sunt românești?',
+		a: 'Avem atât produse românești, cât și produse din import. Punem accent pe produsele locale atunci când sunt disponibile și potrivite ca sezon și calitate.',
+	},
+	{
+		q: 'Pot comanda prin WhatsApp?',
+		a: 'Da. Trimite-ne lista produselor și cantitățile dorite, iar noi îți confirmăm disponibilitatea și detaliile comenzii.',
+	},
+];
+---
+
+<Layout
+	title="Fructe și legume proaspete în Bacău, PrimaFresh"
+	description="Fructe și legume proaspete, alese cu grijă și livrate direct la ușa ta în Bacău și împrejurimi. Comandă simplu prin WhatsApp sau email."
+	image="/images/products/caise-lada.jpeg"
+>
+	<main>
+		<!-- HERO -->
+		<section class="relative overflow-hidden bg-white">
+			<Image
+				src={heroBackground}
+				alt=""
+				aria-hidden="true"
+				class="absolute inset-0 size-full object-cover object-[center_70%] grayscale"
+				widths={[800, 1280, 1920]}
+				sizes="100vw"
+			/>
+			<div class="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-white/90"></div>
+			<div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:py-24 lg:px-8">
+				<div>
+					<p class="text-xs font-bold uppercase tracking-widest text-primary">Fructe și legume proaspete</p>
+					<h1 class="mt-4 text-4xl font-extrabold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+						Tu alegi.
+						<span class="mt-1 block font-accent text-3xl font-normal text-primary sm:text-4xl lg:text-5xl">
+							Noi avem grijă să ajungă proaspăt
+							<strong class="block text-4xl font-bold underline decoration-lime decoration-4 underline-offset-8 sm:text-5xl lg:text-6xl">
+								la tine.
+							</strong>
+						</span>
+					</h1>
+					<p class="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+						Fructe și legume atent selecționate, de la producători locali și din import, livrate direct la adresa ta în
+						Bacău și în localitățile din apropiere.
+					</p>
+					<div class="mt-8 flex flex-col gap-3 sm:flex-row">
+						<WhatsAppButton size="lg" message={messages.general} source="hero" />
+						<a
+							href="/produse"
+							class="inline-flex items-center justify-center gap-2 rounded-lg border border-primary bg-white px-6 py-3.5 text-base font-bold text-primary transition-colors hover:bg-secondary"
+						>
+							Vezi produsele
+						</a>
+					</div>
+					<ul class="mt-10 grid grid-cols-2 gap-3">
+						{trustPoints.map((t) => (
+							<li class="flex items-center gap-2.5 text-sm font-semibold text-foreground">
+								<span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-lime/20 text-primary">
+									<Icons name={t.icon} class="size-4.5" />
+								</span>
+								{t.label}
+							</li>
+						))}
+					</ul>
+				</div>
+				<div class="relative">
+					<div class="absolute -inset-6 -z-10 rounded-[2.5rem] bg-lime/15 blur-2xl"></div>
+					<Image
+						src={heroImage}
+						alt="Lădițe cu fructe și legume proaspete PrimaFresh"
+						class="aspect-[4/3] w-full rounded-2xl object-cover shadow-xl shadow-green-950/10"
+						widths={[480, 800, 1200]}
+						sizes="(max-width: 1024px) 100vw, 50vw"
+					/>
+				</div>
+			</div>
+		</section>
+
+		<!-- TRUST STRIP -->
+		<section class="border-y border-border bg-secondary">
+			<div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+				<SectionHeading eyebrow="De ce PrimaFresh?" title="Un furnizor de încredere, din apropiere" align="center" />
+				<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+					{trustCards.map((c) => (
+						<div class="rounded-xl border border-border bg-white p-6">
+							<span class="flex size-11 items-center justify-center rounded-full bg-primary text-white">
+								<Icons name={c.icon} class="size-5" />
+							</span>
+							<h3 class="mt-4 text-base font-bold text-foreground">{c.title}</h3>
+							<p class="mt-2 text-sm leading-relaxed text-muted-foreground">{c.text}</p>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- CATEGORIES -->
+		<section class="bg-white">
+			<div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20 lg:px-8">
+				<SectionHeading eyebrow="Categorii" title="Alege ce ai nevoie" intro="De la legume românești și verdețuri proaspete până la fructe de sezon și produse din import, găsești tot ce ai nevoie pentru o masă bună." />
+				<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+					{categories.map((c, i) => (
+						<a
+							href={`/produse#${c.slug}`}
+							class="group relative flex h-72 flex-col justify-between overflow-hidden rounded-xl border border-border bg-secondary p-6 transition-shadow hover:shadow-lg hover:shadow-green-950/5"
+						>
+							<img src={c.image} alt="" aria-hidden="true" loading="lazy" class={`absolute inset-0 size-full object-cover opacity-25 transition-transform duration-300 group-hover:scale-105 ${i % 2 === 0 ? '' : 'opacity-20'}`} />
+							<div class="relative">
+								<h3 class="text-xl font-extrabold text-foreground">{c.name}</h3>
+								<p class="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">{c.intro}</p>
+							</div>
+							<span class="relative mt-4 flex items-center gap-1.5 text-sm font-bold text-primary">
+								Vezi produsele
+								<Icons name="arrowright" class="size-4 transition-transform group-hover:translate-x-1" />
+							</span>
+						</a>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- DELIVERY -->
+		<section class="bg-secondary">
+			<div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20 lg:px-8">
+				<SectionHeading
+					eyebrow="Livrare"
+					title="Cum livrăm?"
+					accent="Proaspăt, direct la tine."
+					intro="Pregătim comanda cu grijă și o livrăm la adresa ta, în Bacău și în localitățile din apropiere."
+				/>
+				<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+					<div class="rounded-xl border border-border bg-white p-6">
+						<span class="flex size-11 items-center justify-center rounded-full bg-primary text-white">
+							<Icons name="mappin" class="size-5" />
+						</span>
+						<h3 class="mt-4 text-base font-bold text-foreground">În Bacău și împrejurimi</h3>
+						<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+							Livrăm în Bacău și în localitățile din apropiere. Verificăm adresa ta atunci când confirmăm comanda.
+						</p>
+					</div>
+					<div class="rounded-xl border border-border bg-white p-6">
+						<span class="flex size-11 items-center justify-center rounded-full bg-primary text-white">
+							<Icons name="check" class="size-5" />
+						</span>
+						<h3 class="mt-4 text-base font-bold text-foreground">Confirmăm înainte de livrare</h3>
+						<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+							Îți confirmăm disponibilitatea produselor, costul și intervalul de livrare înainte să plece comanda.
+						</p>
+					</div>
+					<div class="rounded-xl border border-border bg-white p-6">
+						<span class="flex size-11 items-center justify-center rounded-full bg-primary text-white">
+							<Icons name="clock" class="size-5" />
+						</span>
+						<h3 class="mt-4 text-base font-bold text-foreground">Pregătit proaspăt</h3>
+						<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+							Selectăm și pregătim produsele cu grijă, ca să ajungă cât mai proaspete la tine.
+						</p>
+					</div>
+					<div class="rounded-xl border border-border bg-white p-6">
+						<span class="flex size-11 items-center justify-center rounded-full bg-primary text-white">
+							<Icons name="whatsapp" class="size-5" />
+						</span>
+						<h3 class="mt-4 text-base font-bold text-foreground">Comandă simplă</h3>
+						<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+							Trimite-ne lista prin WhatsApp sau email, iar noi ne ocupăm de pregătire și livrare.
+						</p>
+					</div>
+				</div>
+				<div class="mt-10 flex flex-col items-center gap-3 sm:flex-row">
+					<WhatsAppButton size="lg" source="delivery" />
+					<a
+						href={mailtoLink(mail.subject, mail.body())}
+						data-track="email_click"
+						data-track-source="delivery"
+						class="inline-flex items-center justify-center gap-2 rounded-lg border border-primary bg-white px-6 py-3.5 text-base font-bold text-primary transition-colors hover:bg-secondary"
+					>
+						<Icons name="mail" class="size-4" />
+						Trimite comanda pe email
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- POPULAR PRODUCTS -->
+		<section class="bg-white">
+			<div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20 lg:px-8">
+				<SectionHeading
+					eyebrow="Catalog"
+					title="Descoperă produsele noastre"
+					intro="Alege din fructe, legume și verdețuri atent selecționate. Găsește produsele preferate și comandă direct prin WhatsApp."
+				/>
+				<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+					{featured.map((p) => <ProductCard product={p} />)}
+				</div>
+				<div class="mt-10 text-center">
+					<a
+						href="/produse"
+						class="inline-flex items-center gap-2 rounded-lg border border-primary bg-white px-6 py-3 text-sm font-bold text-primary transition-colors hover:bg-secondary"
+					>
+						Vezi toate produsele
+						<Icons name="arrowright" class="size-4" />
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- LOCAL PRODUCERS -->
+		<section class="bg-primary text-white">
+			<div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20 lg:px-8">
+				<div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+					<div>
+						<h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Susținem producătorii locali</h2>
+						<p class="mt-5 text-base leading-relaxed text-white/85 sm:text-lg">
+							Credem că produsele bune încep cu oameni care pun grijă în ceea ce fac. De aceea, colaborăm cu producători
+							locali și alegem produse românești ori de câte ori acestea sunt disponibile și se ridică la standardele
+							noastre.
+						</p>
+						<p class="mt-4 text-base leading-relaxed text-white/85 sm:text-lg">
+							În același timp, completăm oferta cu produse de import atent selecționate, pentru ca tu să găsești pe tot
+							parcursul anului varietatea de care ai nevoie.
+						</p>
+						<a
+							href="/produse"
+							class="mt-8 inline-flex items-center gap-2 rounded-lg bg-lime px-6 py-3.5 text-base font-bold text-lime-foreground transition-colors hover:bg-lime/90"
+						>
+							Descoperă produsele
+							<Icons name="arrowright" class="size-4" />
+						</a>
+					</div>
+					<div class="grid grid-cols-2 gap-4">
+						{sectionProducts.slice(0, 4).map((p) => (
+							<Image
+								src={p.data.image}
+								alt={p.data.name}
+								class="aspect-square w-full rounded-xl object-cover"
+								widths={[320, 480]}
+								sizes="(max-width: 640px) 50vw, 25vw"
+							/>
+						))}
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- WHY PRIMAFRESH -->
+		<section class="bg-white">
+			<div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20 lg:px-8">
+				<SectionHeading eyebrow="De ce noi?" title="De ce să alegi PrimaFresh?" align="center" />
+				<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+					{why.map((w, i) => (
+						<div class="rounded-xl border border-border bg-white p-6">
+							<span class="flex size-10 items-center justify-center rounded-full bg-lime/20 text-primary">
+								<Icons name={w.icon} class="size-5" />
+							</span>
+							<p class="mt-4 text-xs font-extrabold text-lime-foreground">0{i + 1}</p>
+							<h3 class="mt-1 text-base font-bold text-foreground">{w.title}</h3>
+							<p class="mt-1 text-sm font-semibold text-primary">{w.subtitle}</p>
+							<p class="mt-2 text-sm leading-relaxed text-muted-foreground">{w.text}</p>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- HOW TO ORDER -->
+		<section class="border-y border-border bg-secondary">
+			<div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20 lg:px-8">
+				<SectionHeading eyebrow="Simplu și rapid" title="Cum comanzi?" align="center" />
+				<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+					{steps.map((s, i) => (
+						<div class="rounded-xl bg-white p-6">
+							<span class="flex size-11 items-center justify-center rounded-full bg-primary text-white">
+								<Icons name={s.icon} class="size-5" />
+							</span>
+							<h3 class="mt-4 text-base font-bold text-foreground">{s.title}</h3>
+							<p class="mt-2 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
+						</div>
+					))}
+				</div>
+				<div class="mt-10 text-center">
+					<WhatsAppButton size="lg" source="how-to-order" />
+				</div>
+			</div>
+		</section>
+
+		<!-- DIRECT ORDERING -->
+		<section class="bg-white">
+			<div class="mx-auto max-w-7xl px-4 py-16 text-center sm:px-6 lg:py-20 lg:px-8">
+				<h2 class="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+					Vrei să comanzi rapid?
+					<span class="block font-accent text-2xl font-normal text-primary sm:text-3xl">Trimite-ne un mesaj, noi ne ocupăm de restul.</span>
+				</h2>
+				<p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+					Trimite-ne un mesaj pe WhatsApp cu produsele și cantitățile dorite. Îți confirmăm disponibilitatea, prețul și
+					detaliile livrării.
+				</p>
+				<div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+					<WhatsAppButton size="lg" source="direct-ordering" />
+					<a
+						href={mailtoLink(mail.subject, mail.body())}
+						data-track="email_click"
+						data-track-source="direct-ordering"
+						class="inline-flex items-center justify-center gap-2 rounded-lg border border-primary bg-white px-6 py-3.5 text-base font-bold text-primary transition-colors hover:bg-secondary"
+					>
+						<Icons name="mail" class="size-4" />
+						Trimite comanda pe email
+					</a>
+				</div>
+				<p class="mt-5 text-sm text-muted-foreground">comenzi@primafresh.ro</p>
+			</div>
+		</section>
+
+		<!-- B2B -->
+		<section class="bg-secondary">
+			<div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20 lg:px-8">
+				<div class="grid items-center gap-10 rounded-2xl bg-primary p-8 text-white sm:p-12 lg:grid-cols-2 lg:gap-14">
+					<div>
+						<h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+							Ai o afacere? Noi ne ocupăm de aprovizionare.
+						</h2>
+						<p class="mt-5 text-base leading-relaxed text-white/85 sm:text-lg">
+							Ai un magazin, aprozar, restaurant, pensiune sau activitate HoReCa? PrimaFresh îți poate asigura
+							aprovizionarea cu fructe și legume proaspete, produse locale și produse din import, în funcție de
+							necesarul afacerii tale.
+						</p>
+						<ul class="mt-6 grid gap-2.5 sm:grid-cols-2">
+							{['Aprovizionare recurentă', 'Comenzi adaptate necesarului tău', 'Produse locale și din import', 'Livrare direct la sediu', 'Comunicare rapidă', 'Facturare pentru fiecare comandă'].map((b) => (
+								<li class="flex items-center gap-2 text-sm font-medium text-white/90">
+									<Icons name="check" class="size-4 shrink-0 text-lime" />
+									{b}
+								</li>
+							))}
+						</ul>
+						<div class="mt-8 flex flex-col gap-3 sm:flex-row">
+							<a
+								href="/pentru-afaceri"
+								class="inline-flex items-center justify-center gap-2 rounded-lg bg-lime px-6 py-3.5 text-base font-bold text-lime-foreground transition-colors hover:bg-lime/90"
+							>
+								Vreau o ofertă pentru afacerea mea
+								<Icons name="arrowright" class="size-4" />
+							</a>
+							<WhatsAppButton label="Vorbește cu noi pe WhatsApp" message={messages.b2b} source="b2b-home" variant="on-dark" />
+						</div>
+					</div>
+					<div class="hidden lg:block">
+						<Image
+							src={heroImage}
+							alt="Aprovizionare cu fructe și legume proaspete pentru afaceri"
+							class="aspect-[4/3] w-full rounded-xl object-cover opacity-90"
+							widths={[480, 800, 1200]}
+							sizes="50vw"
+						/>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- FAQ -->
+		<section class="bg-white">
+			<div class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:py-20 lg:px-8">
+				<SectionHeading eyebrow="Întrebări frecvente" title="Ai întrebări? Avem răspunsuri." align="center" />
+				<div class="mt-10 space-y-3">
+					{faqs.map((f) => (
+						<FaqItem question={f.q}>{f.a}</FaqItem>
+					))}
+				</div>
+				<div class="mt-8 text-center">
+					<a href="/intrebari-frecvente" class="text-sm font-bold text-primary hover:text-primary/80">
+						Vezi toate întrebările
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- FINAL CTA -->
+		<section class="bg-lime">
+			<div class="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:py-20 lg:px-8">
+				<p class="text-xs font-bold uppercase tracking-widest text-lime-foreground">PrimaFresh</p>
+				<h2 class="mt-4 text-4xl font-extrabold tracking-tight text-lime-foreground sm:text-5xl">
+					Tu alegi. Noi livrăm prospețimea.
+				</h2>
+				<div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+					<WhatsAppButton
+						size="lg"
+						source="final-cta"
+						label="Comandă"
+					/>
+					<a
+						href={mailtoLink(mail.subject, mail.body())}
+						data-track="email_click"
+						data-track-source="final-cta"
+						class="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-lime-foreground bg-transparent px-6 py-3.5 text-base font-bold text-lime-foreground transition-colors hover:bg-lime-foreground/10"
+					>
+						<Icons name="mail" class="size-4" />
+						Trimite comanda pe email
+					</a>
+				</div>
+			</div>
+		</section>
+	</main>
+</Layout>

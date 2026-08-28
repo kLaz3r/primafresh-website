@@ -1,0 +1,12 @@
+name: Căpșuni românești
+category: fructe
+description: Căpșuni românești, dulci și aromate, culese la momentul potrivit. Perfecte pentru deserturi, salate de fructe sau direct din lădiță.
+price: "12,00"
+unit: kg
+origin: România
+local: false
+seasonal: true
+availability: Sezonier
+featured: true
+image: ../../assets/products/capsuni.jpeg
+gallery: [../../assets/products/capsuni2.jpeg, ../../assets/products/capsuni3.jpeg]

@@ -1,0 +1,12 @@
+name: Ardei
+category: legume
+description: Ardei proaspeți, crocanți și gustoși, ideali pentru gătit, salate și mâncăruri românești.
+price: "7,50"
+unit: kg
+origin: România
+local: false
+seasonal: true
+availability: Disponibil
+featured: true
+image: ../../assets/products/ardei.jpeg
+gallery: []

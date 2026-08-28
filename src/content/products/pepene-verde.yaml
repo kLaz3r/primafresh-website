@@ -1,0 +1,12 @@
+name: Pepene verde
+category: fructe
+description: Pepene verde zemos și răcoritor, simbolul verii. Ales la momentul potrivit, pentru cea mai bună dulceață.
+price: "4,00"
+unit: kg
+origin: România
+local: false
+seasonal: true
+availability: Sezonier
+featured: true
+image: ../../assets/products/pepene-verde.jpeg
+gallery: [../../assets/products/pepene-verde2.jpeg]

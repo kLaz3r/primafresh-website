@@ -1,0 +1,12 @@
+name: Portocale
+category: fructe
+description: Portocale suculente, din import atent selecționat, bogate în vitamina C. Gustoase proaspete sau stoarse în suc natural.
+price: "6,00"
+unit: kg
+origin: Import
+local: false
+seasonal: false
+availability: Disponibil
+featured: true
+image: ../../assets/products/portocale.jpeg
+gallery: []

@@ -1,0 +1,56 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { site } from '@/data/site';
+---
+
+<Layout
+	title="Politica de confidențialitate · PrimaFresh"
+	description="Politica de confidențialitate a site-ului PrimaFresh."
+>
+	<main>
+		<section class="border-b border-border bg-secondary">
+			<div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+				<nav class="text-xs font-medium text-muted-foreground" aria-label="Breadcrumb">
+					<ol class="flex items-center gap-1.5">
+						<li><a href="/" class="hover:text-primary">Acasă</a></li>
+						<li aria-hidden="true">/</li>
+						<li class="text-foreground">Politica de confidențialitate</li>
+					</ol>
+				</nav>
+				<h1 class="mt-4 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">Politica de confidențialitate</h1>
+			</div>
+		</section>
+		<section class="bg-white">
+			<div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
+				<div class="rounded-xl border border-border bg-secondary p-6 text-sm leading-relaxed text-muted-foreground">
+					Acest conținut este un placeholder și urmează să fie finalizat și revizuit de consilierul juridic al
+					{site.name} înainte de lansarea site-ului.
+				</div>
+				<div class="mt-8 space-y-6 text-sm leading-relaxed text-muted-foreground">
+					<div>
+						<h2 class="text-base font-extrabold text-foreground">1. Ce date colectăm</h2>
+						<p class="mt-2">
+							Colectăm datele pe care ni le furnizezi în mod voluntar atunci când ne contactezi prin formularul de
+							solicitare, WhatsApp sau email: nume, telefon, adresă de livrare, email și alte informații
+							necesare procesării comenzii.
+						</p>
+					</div>
+					<div>
+						<h2 class="text-base font-extrabold text-foreground">2. Cum folosim datele</h2>
+						<p class="mt-2">
+							Folosim datele exclusiv pentru a procesa comenzile, a răspunde solicitărilor și a îmbunătăți
+							serviciile oferite. Nu transmitem datele către terți în scop de marketing.
+						</p>
+					</div>
+					<div>
+						<h2 class="text-base font-extrabold text-foreground">3. Drepturile tale</h2>
+						<p class="mt-2">
+							Conform legislației GDPR, ai dreptul de acces, rectificare, ștergere și restricționare a datelor
+							personale. Pentru exercitarea acestor drepturi, contactează-ne la {site.contactEmail}.
+						</p>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+</Layout>

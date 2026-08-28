@@ -1,0 +1,95 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import ProductCard from '@/components/ProductCard.astro';
+import Icons from '@/components/Icons.astro';
+
+const products = await getCollection('products');
+const index = products.map((p) => ({
+	id: p.id,
+	name: p.data.name,
+	category: p.data.category,
+	description: p.data.description,
+	local: p.data.local,
+	seasonal: p.data.seasonal,
+}));
+---
+
+<Layout
+	title="Caută produse · PrimaFresh"
+	description="Caută fructe, legume și verdețuri proaspete din catalogul PrimaFresh și comandă direct pe WhatsApp."
+>
+	<main>
+		<section class="border-b border-border bg-secondary">
+			<div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+				<h1 class="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+					Caută produse
+				</h1>
+				<p class="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+					Caută după numele produsului, de exemplu „roșii", „cartofi" sau „mere".
+				</p>
+				<div class="relative mt-8 max-w-2xl">
+					<span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground">
+						<Icons name="search" class="size-5" />
+					</span>
+					<input
+						id="search-input"
+						type="search"
+						placeholder="Caută produse..."
+						autocomplete="off"
+						class="w-full rounded-xl border border-border bg-white py-4 pl-12 pr-4 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+						aria-label="Caută produse"
+					/>
+				</div>
+			</div>
+		</section>
+
+		<section class="bg-white">
+			<div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+				<p id="search-count" class="text-sm font-semibold text-muted-foreground">
+					{products.length} produse disponibile
+				</p>
+				<div id="search-grid" class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+					{products.map((p) => (
+						<div data-search-item data-name={p.data.name} data-description={p.data.description} data-category={p.data.category}>
+							<ProductCard product={p} />
+						</div>
+					))}
+				</div>
+				<p id="search-empty" class="mt-10 hidden text-center text-muted-foreground">
+					Nu am găsit produse pentru căutarea ta. Scrie-ne pe WhatsApp sau pe email și îți confirmăm disponibilitatea.
+				</p>
+			</div>
+		</section>
+	</main>
+</Layout>
+
+<script>
+	const input = document.getElementById('search-input');
+	const grid = document.getElementById('search-grid');
+	const empty = document.getElementById('search-empty');
+	const count = document.getElementById('search-count');
+	if (!input || !grid) throw new Error('search elements not found');
+	const items = Array.from(grid.querySelectorAll<HTMLElement>('[data-search-item]'));
+
+	const normalize = (text: string) =>
+		text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+	input.addEventListener('input', () => {
+		const query = normalize(input.value);
+		let visible = 0;
+		items.forEach((item) => {
+			const haystack = normalize(
+				`${item.dataset.name || ''} ${item.dataset.description || ''} ${item.dataset.category || ''}`
+			);
+			const ok = !query || haystack.includes(query);
+			item.classList.toggle('hidden', !ok);
+			if (ok) visible++;
+		});
+		if (count) count.textContent = visible === 1 ? '1 produs găsit' : `${visible} produse găsite`;
+		if (empty) empty.classList.toggle('hidden', visible > 0);
+		if (window.dataLayer && Array.isArray(window.dataLayer)) {
+			window.dataLayer.push({ event: 'search', query: input.value, results: visible });
+		}
+	});
+</script>

@@ -1,0 +1,221 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { site } from '@/data/site';
+import { waLink, messages } from '@/lib/contact';
+import SectionHeading from '@/components/SectionHeading.astro';
+import WhatsAppButton from '@/components/WhatsAppButton.astro';
+import Icons from '@/components/Icons.astro';
+
+const features = [
+	{
+		icon: 'leaf',
+		title: 'Produse proaspete',
+		text: 'Selectăm produsele în funcție de calitate și disponibilitate.',
+	},
+	{
+		icon: 'truck',
+		title: 'Livrare la sediu',
+		text: 'Primești marfa direct acolo unde ai nevoie de ea.',
+	},
+	{
+		icon: 'clock',
+		title: 'Comenzi recurente',
+		text: 'Putem construi un mod de aprovizionare adaptat ritmului afacerii tale.',
+	},
+];
+
+const steps = [
+	{ title: 'Ne spui ce ai nevoie', text: 'Trimite-ne lista de produse, cantitățile și frecvența comenzilor.' },
+	{ title: 'Discutăm oferta', text: 'Îți prezentăm disponibilitatea și condițiile de colaborare.' },
+	{ title: 'Stabilim livrarea', text: 'Convenim împreună zilele și modul de aprovizionare.' },
+	{ title: 'Primești marfa', text: 'Livrăm produsele la sediul afacerii tale.' },
+];
+
+const businessTypes = ['Magazin', 'Aprozar', 'Restaurant', 'Catering', 'Hotel / Pensiune', 'HoReCa', 'Alt tip de afacere'];
+const frequencies = ['O singură comandă', 'Săptămânal', 'De două ori pe săptămână', 'Lunar', 'La cerere'];
+---
+
+<Layout
+	title="Pentru afaceri · PrimaFresh"
+	description="Aprovizionare cu fructe și legume proaspete pentru magazine, aprozare, restaurante și HoReCa în Bacău. Solicită o ofertă."
+>
+	<main>
+		<section class="border-b border-border bg-secondary">
+			<div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+				<nav class="text-xs font-medium text-muted-foreground" aria-label="Breadcrumb">
+					<ol class="flex items-center gap-1.5">
+						<li><a href="/" class="hover:text-primary">Acasă</a></li>
+						<li aria-hidden="true">/</li>
+						<li class="text-foreground">Pentru afaceri</li>
+					</ol>
+				</nav>
+				<h1 class="mt-4 max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+					Aprovizionare cu fructe și legume pentru afacerea ta.
+				</h1>
+				<p class="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+					Ai nevoie de produse proaspete, livrate la timp și fără bătăi de cap? PrimaFresh ajută magazinele,
+					aprozarele, restaurantele și afacerile din HoReCa să se aprovizioneze simplu cu fructe și legume de
+					calitate.
+				</p>
+				<div class="mt-8 flex flex-col gap-3 sm:flex-row">
+					<a
+						href="#solicita-oferta"
+						class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-base font-bold text-white transition-colors hover:bg-primary/90"
+					>
+						Solicită o ofertă
+					</a>
+					<WhatsAppButton label="Discută cu noi pe WhatsApp" message={messages.b2b} source="b2b-hero" variant="outline" />
+				</div>
+			</div>
+		</section>
+
+		<section class="bg-white">
+			<div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-16 lg:px-8">
+				<SectionHeading eyebrow="Colaborare" title="Tu te ocupi de afacere. Noi ne ocupăm de aprovizionare." align="center" />
+				<div class="mt-10 grid gap-5 sm:grid-cols-3">
+					{features.map((f) => (
+						<div class="rounded-xl border border-border bg-white p-7">
+							<span class="flex size-12 items-center justify-center rounded-full bg-primary text-white">
+								<Icons name={f.icon} class="size-6" />
+							</span>
+							<h3 class="mt-5 text-lg font-extrabold text-foreground">{f.title}</h3>
+							<p class="mt-2 text-sm leading-relaxed text-muted-foreground">{f.text}</p>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<section id="cum-colaboram" class="bg-secondary">
+			<div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-16 lg:px-8">
+				<SectionHeading eyebrow="Proces" title="Cum colaborăm?" align="center" />
+				<ol class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+					{steps.map((s, i) => (
+						<li class="rounded-xl bg-white p-7">
+							<span class="text-4xl font-extrabold text-lime-foreground">0{i + 1}</span>
+							<h3 class="mt-3 text-lg font-extrabold text-foreground">{s.title}</h3>
+							<p class="mt-2 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
+						</li>
+					))}
+				</ol>
+			</div>
+		</section>
+
+		<section id="solicita-oferta" class="bg-white">
+			<div class="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:py-16 lg:px-8">
+				<SectionHeading eyebrow="Formular" title="Solicită o ofertă" intro="Completează formularul și îți vom trimite o ofertă adaptată nevoilor afacerii tale." align="center" />
+				<form id="b2b-form" class="mt-10 grid gap-5 sm:grid-cols-2">
+					<label class="block">
+						<span class="text-sm font-bold text-foreground">Nume *</span>
+						<input required name="nume" type="text" class="mt-1.5 w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" placeholder="Numele tău" />
+					</label>
+					<label class="block">
+						<span class="text-sm font-bold text-foreground">Companie *</span>
+						<input required name="companie" type="text" class="mt-1.5 w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" placeholder="Numele companiei" />
+					</label>
+					<label class="block">
+						<span class="text-sm font-bold text-foreground">Telefon *</span>
+						<input required name="telefon" type="tel" class="mt-1.5 w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" placeholder="Număr de telefon" />
+					</label>
+					<label class="block">
+						<span class="text-sm font-bold text-foreground">Email *</span>
+						<input required name="email" type="email" class="mt-1.5 w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" placeholder="adresa@email.ro" />
+					</label>
+					<label class="block">
+						<span class="text-sm font-bold text-foreground">Localitate</span>
+						<input name="localitate" type="text" class="mt-1.5 w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" placeholder="Bacău" />
+					</label>
+					<label class="block">
+						<span class="text-sm font-bold text-foreground">Tip afacere</span>
+						<select name="tip-afacere" class="mt-1.5 w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring">
+							<option value="">Alege...</option>
+							{businessTypes.map((t) => <option value={t}>{t}</option>)}
+						</select>
+					</label>
+					<label class="block sm:col-span-2">
+						<span class="text-sm font-bold text-foreground">Produse de care aveți nevoie</span>
+						<textarea name="produse" rows={3} class="mt-1.5 w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" placeholder="De exemplu: roșii, cartofi, mere, cantități aproximative"></textarea>
+					</label>
+					<label class="block">
+						<span class="text-sm font-bold text-foreground">Cantitate estimată</span>
+						<input name="cantitate" type="text" class="mt-1.5 w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" placeholder="De exemplu: 50 kg / săptămână" />
+					</label>
+					<label class="block">
+						<span class="text-sm font-bold text-foreground">Frecvența comenzilor</span>
+						<select name="frecventa" class="mt-1.5 w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring">
+							<option value="">Alege...</option>
+							{frequencies.map((f) => <option value={f}>{f}</option>)}
+						</select>
+					</label>
+					<label class="block sm:col-span-2">
+						<span class="text-sm font-bold text-foreground">Mesaj</span>
+						<textarea name="mesaj" rows={4} class="mt-1.5 w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" placeholder="Detalii suplimentare despre nevoile afacerii tale"></textarea>
+					</label>
+					<div class="sm:col-span-2">
+						<button type="submit" class="w-full rounded-lg bg-primary px-6 py-3.5 text-base font-bold text-white transition-colors hover:bg-primary/90">
+							Solicită oferta
+						</button>
+						<p class="mt-3 text-xs text-muted-foreground">
+							Prin trimiterea formularului, e-mailul cu solicitarea ta va fi deschis în aplicația ta de mail, adresat către {site.orderEmail}.
+						</p>
+					</div>
+				</form>
+
+				<div id="b2b-success" class="mt-10 hidden rounded-2xl border border-lime bg-secondary p-8 text-center">
+					<span class="mx-auto flex size-12 items-center justify-center rounded-full bg-lime text-lime-foreground">
+						<Icons name="check" class="size-6" />
+					</span>
+					<h2 class="mt-4 text-xl font-extrabold text-foreground">Mulțumim! Am primit solicitarea ta și te vom contacta cât mai curând.</h2>
+					<p class="mt-3 text-sm text-muted-foreground">
+						Sau scrie-ne direct pe WhatsApp.
+					</p>
+					<div class="mt-5 flex justify-center">
+						<WhatsAppButton label="Scrie-ne pe WhatsApp" message={messages.b2b} source="b2b-form-success" />
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+</Layout>
+
+<script>
+	const form = document.getElementById('b2b-form');
+	const success = document.getElementById('b2b-success');
+	if (form && success) {
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+			const data = new FormData(form as HTMLFormElement);
+			const field = (name: string) => String(data.get(name) || '').trim();
+
+			const lines = [
+				'Solicitare ofertă B2B PrimaFresh',
+				'',
+				`Nume: ${field('nume')}`,
+				`Companie: ${field('companie')}`,
+				`Telefon: ${field('telefon')}`,
+				`Email: ${field('email')}`,
+				`Localitate: ${field('localitate')}`,
+				`Tip afacere: ${field('tip-afacere')}`,
+				`Produse: ${field('produse')}`,
+				`Cantitate estimată: ${field('cantitate')}`,
+				`Frecvența comenzilor: ${field('frecventa')}`,
+				`Mesaj: ${field('mesaj')}`,
+				'',
+				'Mulțumesc!',
+			];
+			const subject = encodeURIComponent('Solicitare ofertă B2B PrimaFresh');
+			const body = encodeURIComponent(lines.join('\n'));
+			window.location.href = `mailto:${'comenzi@primafresh.ro'}?subject=${subject}&body=${body}`;
+
+			if (window.dataLayer && Array.isArray(window.dataLayer)) {
+				window.dataLayer.push({ event: 'b2b_form_submit', source: 'b2b-page' });
+			}
+			if (import.meta.env.DEV) {
+				console.info('[track] b2b_form_submit', { source: 'b2b-page' });
+			}
+
+			form.classList.add('hidden');
+			success.classList.remove('hidden');
+		});
+	}
+</script>

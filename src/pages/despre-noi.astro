@@ -1,0 +1,67 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+---
+
+<Layout
+	title="Despre noi · PrimaFresh"
+	description="PrimaFresh, fructe și legume proaspete de la producători locali și din import, livrate direct la ușa ta în Bacău și împrejurimi."
+>
+	<main>
+		<section class="border-b border-border bg-secondary">
+			<div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+				<nav class="text-xs font-medium text-muted-foreground" aria-label="Breadcrumb">
+					<ol class="flex items-center gap-1.5">
+						<li><a href="/" class="hover:text-primary">Acasă</a></li>
+						<li aria-hidden="true">/</li>
+						<li class="text-foreground">Despre noi</li>
+					</ol>
+				</nav>
+			</div>
+		</section>
+
+		<section class="bg-white">
+			<div class="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:py-16 lg:px-8">
+				<h1 class="text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+					Mai mult decât fructe și legume. O aprovizionare în care poți avea încredere.
+				</h1>
+				<div class="mt-8 space-y-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+					<p>
+						PrimaFresh a pornit de la o idee simplă: produsele proaspete ar trebui să ajungă la oameni cât mai
+						simplu, fără drumuri inutile și fără compromisuri la calitate.
+					</p>
+					<p>
+						Selectăm fructe și legume de la producători locali și din surse atent selecționate din import, în funcție
+						de sezon, disponibilitate și calitate.
+					</p>
+					<p>
+						Apoi le pregătim și le livrăm direct către clienții noștri din Bacău și localitățile în care oferim
+						livrare.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="bg-primary text-white">
+			<div class="mx-auto max-w-3xl px-4 py-14 text-center sm:px-6 lg:py-16 lg:px-8">
+				<h2 class="text-2xl font-extrabold tracking-tight sm:text-3xl">
+					De la producători, până la ușa ta.
+				</h2>
+				<p class="mt-5 text-base leading-relaxed text-white/85 sm:text-lg">
+					Ne dorim să construim relații pe termen lung atât cu producătorii, cât și cu clienții noștri. De aceea
+					punem accent pe prospețime, seriozitate și comunicare.
+				</p>
+			</div>
+		</section>
+
+		<section class="bg-white">
+			<div class="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:py-16 lg:px-8">
+				<SectionHeading title="Tu alegi. Noi avem grijă să ajungă proaspăt la tine." accent="Proaspăt la tine." align="center" />
+				<p class="mt-6 text-center text-base leading-relaxed text-muted-foreground">
+					Fie că vrei un coș săptămânal pentru familie sau o aprovizionare constantă pentru afacerea ta, noi ne
+					ocupăm de selecție, pregătire și livrare. Tu doar alegi.
+				</p>
+			</div>
+		</section>
+	</main>
+</Layout>

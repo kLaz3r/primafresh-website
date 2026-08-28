@@ -1,0 +1,43 @@
+---
+import { waLink, messages } from '@/lib/contact';
+import Icons from '@/components/Icons.astro';
+
+interface Props {
+	message?: string;
+	label?: string;
+	source?: string;
+	class?: string;
+	size?: 'md' | 'lg';
+	variant?: 'primary' | 'outline' | 'lime' | 'on-dark';
+}
+
+const {
+	message = messages.general,
+	label = 'Comandă',
+	source = 'cta',
+	class: className = '',
+	size = 'md',
+	variant = 'primary',
+} = Astro.props;
+
+const variants = {
+	primary: 'bg-primary text-white hover:bg-primary/90',
+	outline: 'border border-primary bg-white text-primary hover:bg-muted',
+	lime: 'bg-lime text-lime-foreground hover:bg-lime/90',
+	'on-dark': 'border border-white/30 bg-transparent text-white hover:bg-white/10',
+};
+---
+
+<a
+	href={waLink(message)}
+	target="_blank"
+	rel="noopener noreferrer"
+	data-track="whatsapp_click"
+	data-track-source={source}
+	class={`inline-flex items-center justify-center gap-2 rounded-lg font-bold transition-colors ${variants[variant]} ${
+		size === 'lg' ? 'px-6 py-3.5 text-base' : 'px-5 py-3 text-sm'
+	} ${className}`}
+>
+	<Icons name="whatsapp" class={size === 'lg' ? 'size-6' : 'size-5'} />
+	{label}
+</a>

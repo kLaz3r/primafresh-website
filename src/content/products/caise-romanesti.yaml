@@ -1,0 +1,12 @@
+name: Caise românești
+category: fructe
+description: Caise românești, zemoase și parfumate, adevăratul gust al verii. Delicioase proaspete, dar și în gemuri sau compoturi.
+price: "9,00"
+unit: kg
+origin: România
+local: false
+seasonal: true
+availability: Sezonier
+featured: true
+image: ../../assets/products/caise.jpeg
+gallery: [../../assets/products/caise2.jpeg, ../../assets/products/caise3.jpeg, ../../assets/products/caise-lada.jpeg]

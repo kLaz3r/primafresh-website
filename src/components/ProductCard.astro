@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import { waLink, messages } from '@/lib/contact';
+import Icons from '@/components/Icons.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	product: CollectionEntry<'products'>;
+}
+
+const { product } = Astro.props;
+const { data } = product;
+const available = data.availability !== 'Indisponibil momentan';
+---
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border bg-white transition-shadow hover:shadow-lg hover:shadow-green-950/5">
+	<a href={`/produs/${product.id}`} class="group relative block aspect-[4/3] overflow-hidden bg-secondary">
+		<Image
+			src={data.image}
+			alt={data.name}
+			class="size-full object-cover transition-transform duration-300 group-hover:scale-105"
+			widths={[480, 800]}
+			sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+		/>
+	</a>
+
+	<div class="flex flex-1 flex-col gap-1.5 p-4">
+		<a href={`/produs/${product.id}`} class="text-base font-bold text-foreground transition-colors hover:text-primary">
+			{data.name}
+		</a>
+		<p class="text-sm font-semibold text-muted-foreground">Preț la cerere</p>
+		<p class="mt-1 text-xs font-medium text-muted-foreground">{data.availability}</p>
+
+		<div class="mt-3 flex items-center gap-2">
+			{available ? (
+				<a
+					href={waLink(messages.product(data.name))}
+					target="_blank"
+					rel="noopener noreferrer"
+					data-track="whatsapp_click"
+					data-track-source="product-card"
+					data-track-label={product.id}
+					class="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-primary/90"
+				>
+					<Icons name="whatsapp" class="size-4" />
+					Comandă
+				</a>
+			) : (
+				<a
+					href={waLink(messages.general)}
+					target="_blank"
+					rel="noopener noreferrer"
+					data-track="whatsapp_click"
+					data-track-source="product-card-unavailable"
+					data-track-label={product.id}
+					class="flex items-center gap-1.5 rounded-lg bg-muted px-3 py-2 text-xs font-bold text-muted-foreground transition-colors hover:bg-border"
+				>
+					<Icons name="whatsapp" class="size-3.5" />
+					Contactează-ne
+				</a>
+			)}
+			<a
+				href={`/produs/${product.id}`}
+				class="ml-auto flex items-center gap-1 text-xs font-semibold text-primary transition-colors hover:text-primary/80"
+			>
+				Detalii
+				<Icons name="arrowright" class="size-3.5" />
+			</a>
+		</div>
+	</div>
+</div>

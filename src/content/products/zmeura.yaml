@@ -1,0 +1,12 @@
+name: Zmeură
+category: fructe
+description: Zmeură românească, aromată și delicată, culeasă cu grijă. Delicioasă proaspătă, cu iaurt, în deserturi sau smoothie-uri.
+price: "18,00"
+unit: cutie
+origin: România
+local: false
+seasonal: true
+availability: Sezonier
+featured: false
+image: ../../assets/products/zmeura.jpeg
+gallery: []

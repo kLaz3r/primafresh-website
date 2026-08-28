@@ -1,0 +1,117 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { site } from '@/data/site';
+import { waLink, messages, mailtoLink, mail } from '@/lib/contact';
+import WhatsAppButton from '@/components/WhatsAppButton.astro';
+import Icons from '@/components/Icons.astro';
+---
+
+<Layout
+	title="Contact · PrimaFresh"
+	description="Contactează PrimaFresh pentru comenzi de fructe și legume proaspete în Bacău. Scrie-ne pe WhatsApp, trimite un email sau sună-ne."
+>
+	<main>
+		<section class="border-b border-border bg-secondary">
+			<div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+				<nav class="text-xs font-medium text-muted-foreground" aria-label="Breadcrumb">
+					<ol class="flex items-center gap-1.5">
+						<li><a href="/" class="hover:text-primary">Acasă</a></li>
+						<li aria-hidden="true">/</li>
+						<li class="text-foreground">Contact</li>
+					</ol>
+				</nav>
+				<h1 class="mt-4 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+					Hai să vorbim. <span class="font-accent text-primary">Proaspăt și direct.</span>
+				</h1>
+				<p class="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+					Ai o întrebare despre produse, livrare sau vrei să plasezi o comandă? Scrie-ne sau sună-ne și te ajutăm cât
+					mai repede.
+				</p>
+			</div>
+		</section>
+
+		<section class="bg-white">
+			<div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+				<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+					<div class="rounded-2xl border border-border bg-white p-7">
+						<span class="flex size-12 items-center justify-center rounded-full bg-primary text-white">
+							<Icons name="whatsapp" class="size-6" />
+						</span>
+						<h2 class="mt-5 text-lg font-extrabold text-foreground">WhatsApp</h2>
+						<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+							Cea mai rapidă cale pentru comenzi și întrebări.
+						</p>
+						<div class="mt-5">
+							<WhatsAppButton label="Scrie-ne pe WhatsApp" source="contact-whatsapp" />
+						</div>
+					</div>
+
+					<div class="rounded-2xl border border-border bg-white p-7">
+						<span class="flex size-12 items-center justify-center rounded-full bg-primary text-white">
+							<Icons name="mail" class="size-6" />
+						</span>
+						<h2 class="mt-5 text-lg font-extrabold text-foreground">Comenzi pe email</h2>
+						<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+							Trimite-ne lista produselor și cantitățile dorite.
+						</p>
+						<a
+							href={mailtoLink(mail.subject, mail.body())}
+							data-track="email_click"
+							data-track-source="contact"
+							class="mt-5 inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-primary/90"
+						>
+							Trimite comanda pe email
+						</a>
+						<p class="mt-3 text-sm font-semibold text-foreground">{site.orderEmail}</p>
+					</div>
+
+					<div class="rounded-2xl border border-border bg-white p-7">
+						<span class="flex size-12 items-center justify-center rounded-full bg-primary text-white">
+							<Icons name="phone" class="size-6" />
+						</span>
+						<h2 class="mt-5 text-lg font-extrabold text-foreground">Telefon</h2>
+						<p class="mt-2 text-sm leading-relaxed text-muted-foreground">Pentru întrebări rapide sau comenzi telefonice.</p>
+						<a href={`tel:${site.phone.replace(/\s/g, '')}`} data-track="phone_click" data-track-source="contact" class="mt-5 inline-block text-lg font-bold text-primary hover:text-primary/80">
+							{site.phone}
+						</a>
+					</div>
+
+					<div class="rounded-2xl border border-border bg-white p-7">
+						<span class="flex size-12 items-center justify-center rounded-full bg-primary text-white">
+							<Icons name="mail" class="size-6" />
+						</span>
+						<h2 class="mt-5 text-lg font-extrabold text-foreground">Email general</h2>
+						<p class="mt-2 text-sm leading-relaxed text-muted-foreground">Pentru alte întrebări sau colaborări.</p>
+						<a href={`mailto:${site.contactEmail}`} data-track="email_click" data-track-source="contact" class="mt-5 inline-block text-lg font-bold text-primary hover:text-primary/80">
+							{site.contactEmail}
+						</a>
+					</div>
+
+					<div class="rounded-2xl border border-border bg-white p-7">
+						<span class="flex size-12 items-center justify-center rounded-full bg-primary text-white">
+							<Icons name="mappin" class="size-6" />
+						</span>
+						<h2 class="mt-5 text-lg font-extrabold text-foreground">Livrare</h2>
+						<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+							Livrăm în Bacău și în localitățile din apropiere.
+						</p>
+						<p class="mt-5 text-lg font-bold text-primary">{site.location}</p>
+					</div>
+
+					<div class="flex flex-col justify-between rounded-2xl bg-primary p-7 text-white">
+						<div>
+							<h2 class="text-lg font-extrabold">Întrebări frecvente</h2>
+							<p class="mt-2 text-sm leading-relaxed text-white/85">
+								Livrare, produse, comenzi, găsești răspunsuri rapide la întrebările frecvente.
+							</p>
+						</div>
+						<a href="/intrebari-frecvente" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-lime hover:text-lime/90">
+							Vezi întrebările frecvente
+							<Icons name="arrowright" class="size-4" />
+						</a>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+</Layout>

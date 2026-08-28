@@ -1,0 +1,108 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import { categories } from '@/data/categories';
+import { messages } from '@/lib/contact';
+import ProductCard from '@/components/ProductCard.astro';
+import WhatsAppButton from '@/components/WhatsAppButton.astro';
+import Icons from '@/components/Icons.astro';
+
+const products = await getCollection('products');
+const byCategory = categories.map((category) => ({
+	category,
+	products: products
+		.filter((p) => p.data.category === category.slug)
+		.sort((a, b) => a.data.name.localeCompare(b.data.name, 'ro')),
+}));
+---
+
+<Layout
+	title="Produsele noastre · PrimaFresh"
+	description="Fructe, legume, verdețuri și cartofi proaspeți, atent selecționați. Găsește produsele preferate și comandă direct prin WhatsApp."
+>
+	<main>
+		<section class="border-b border-border bg-secondary">
+			<div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+				<nav class="text-xs font-medium text-muted-foreground" aria-label="Breadcrumb">
+					<ol class="flex items-center gap-1.5">
+						<li><a href="/" class="hover:text-primary">Acasă</a></li>
+						<li aria-hidden="true">/</li>
+						<li class="text-foreground">Produse</li>
+					</ol>
+				</nav>
+				<h1 class="mt-4 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+					Produsele noastre
+				</h1>
+				<p class="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+					Alege din fructe, legume și verdețuri atent selecționate. Găsește produsele preferate și comandă direct
+					prin WhatsApp.
+				</p>
+				<nav class="mt-8 flex flex-wrap gap-2" aria-label="Categorii">
+					{byCategory.map(({ category }) => (
+						<a
+							href={`/produse#${category.slug}`}
+							class="rounded-full border border-border bg-white px-4 py-2 text-sm font-bold text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+						>
+							{category.name}
+						</a>
+					))}
+				</nav>
+			</div>
+		</section>
+
+		<section class="bg-white">
+			<div class="mx-auto max-w-7xl space-y-16 px-4 py-14 sm:px-6 lg:py-16 lg:px-8">
+				{byCategory.map(({ category, products: items }) => (
+					<div id={category.slug} class="scroll-mt-24">
+						<div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+							<div>
+								<h2 class="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+									{category.title}
+								</h2>
+								<p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+									{category.intro}
+								</p>
+							</div>
+							<WhatsAppButton
+								message={messages.category(category.name)}
+								source={`catalog-${category.slug}`}
+								label="Comandă"
+								class="shrink-0"
+							/>
+						</div>
+						{items.length > 0 ? (
+							<div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+								{items.map((p) => <ProductCard product={p} />)}
+							</div>
+						) : (
+							<div class="mt-8 rounded-2xl border border-border bg-secondary p-10 text-center">
+								<p class="text-lg font-bold text-foreground">În această categorie nu sunt produse momentan.</p>
+								<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+									Oferta se schimbă în funcție de sezon și disponibilitate. Contactează-ne și îți spunem ce avem
+									proaspăt.
+								</p>
+							</div>
+						)}
+					</div>
+				))}
+
+				<div class="flex flex-col items-center gap-4 rounded-2xl bg-secondary p-8 text-center sm:p-10">
+					<h2 class="text-xl font-extrabold text-foreground sm:text-2xl">Nu găsești ce cauți?</h2>
+					<p class="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+						Scrie-ne pe WhatsApp sau trimite-ne un email cu produsele dorite. Îți confirmăm disponibilitatea și
+						detaliile livrării.
+					</p>
+					<div class="flex flex-col gap-3 sm:flex-row">
+						<WhatsAppButton source="catalog" />
+						<a
+							href="/contact"
+							class="inline-flex items-center justify-center gap-2 rounded-lg border border-primary bg-white px-5 py-3 text-sm font-bold text-primary transition-colors hover:bg-muted"
+						>
+							Contactează-ne
+						</a>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+</Layout>

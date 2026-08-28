@@ -1,0 +1,13 @@
+name: Roșii românești
+category: legume
+description: Roșii proaspete, atent selecționate, potrivite pentru salate, sandvișuri, sosuri și mesele de zi cu zi.
+price: "6,99"
+unit: kg
+origin: România
+producer: Săscut, Bacău
+local: false
+seasonal: true
+availability: Disponibil
+featured: true
+image: ../../assets/products/rosii.jpeg
+gallery: []
