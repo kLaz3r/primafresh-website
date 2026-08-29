@@ -4,6 +4,7 @@ export interface Category {
 	title: string;
 	intro: string;
 	image: string;
+	icon: string;
 }
 
 export const categories: Category[] = [
@@ -14,6 +15,7 @@ export const categories: Category[] = [
 		intro:
 			'Descoperă legume proaspete, atent selecționate pentru clienții PrimaFresh. Avem produse românești și din import, în funcție de sezon și disponibilitate.',
 		image: '/images/products/rosii.jpeg',
+		icon: 'salad',
 	},
 	{
 		slug: 'fructe',
@@ -22,6 +24,7 @@ export const categories: Category[] = [
 		intro:
 			'Fructe proaspete, dulci și atent selecționate, pentru orice moment al zilei. Produse românești și din import, în funcție de sezon.',
 		image: '/images/products/capsuni.jpeg',
+		icon: 'apple',
 	},
 	{
 		slug: 'verdeturi',
@@ -30,13 +33,15 @@ export const categories: Category[] = [
 		intro:
 			'Verdețuri proaspete care dau gust oricărui preparat, alese cu grijă pentru mesele tale de zi cu zi.',
 		image: '/images/products/telina.jpeg',
+		icon: 'sprout',
 	},
 	{
 		slug: 'cartofi-radacinoase',
 		name: 'Cartofi și rădăcinoase',
 		title: 'Cartofi și rădăcinoase',
 		intro:
-			'Produse esențiale pentru bucătăria de zi cu zi, cartofi și rădăcinoase atent selecționate, disponibile pe tot parcursul anului.',
+			'Cartofi și rădăcinoase, esențiale pentru bucătăria ta.',
 		image: '/images/products/cartofi.jpeg',
+		icon: 'potato',
 	},
 ];
