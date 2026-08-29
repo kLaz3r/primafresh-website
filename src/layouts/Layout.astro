@@ -38,6 +38,8 @@ const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
 </html>
 
 <script>
+	import '@/scripts/reveal';
+
 	document.addEventListener('click', (event) => {
 		const target = (event.target as HTMLElement).closest('[data-track]');
 		if (!target) return;

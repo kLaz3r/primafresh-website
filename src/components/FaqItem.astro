@@ -2,12 +2,13 @@
 
 interface Props {
 	question: string;
+	animateDelay?: number;
 }
 
-const { question } = Astro.props;
+const { question, animateDelay = 0 } = Astro.props;
 ---
 
-<details class="group rounded-xl border border-border bg-white">
+<details data-animate="up" data-animate-delay={animateDelay || undefined} class="group rounded-xl border border-border bg-white">
 	<summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-bold text-foreground [&::-webkit-details-marker]:hidden">
 		{question}
 		<span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary text-primary transition-transform group-open:rotate-45">
