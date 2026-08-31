@@ -74,7 +74,8 @@ const frequencies = ['O singură comandă', 'Săptămânal', 'De două ori pe s�
 				<SectionHeading eyebrow="Colaborare" title="Tu te ocupi de afacere. Noi ne ocupăm de aprovizionare." align="center" />
 				<div class="mt-10 grid gap-5 sm:grid-cols-3">
 					{features.map((f) => (
-						<div class="rounded-xl border border-border bg-white p-7">
+						<div class="relative overflow-hidden rounded-xl border border-border bg-white p-7">
+							<Icons name={f.icon} class="pointer-events-none absolute -bottom-[2.625rem] -right-[2.625rem] size-42 text-primary opacity-5 blur-[2px]" />
 							<span class="flex size-12 items-center justify-center rounded-full bg-primary text-white">
 								<Icons name={f.icon} class="size-6" />
 							</span>
@@ -161,7 +162,8 @@ const frequencies = ['O singură comandă', 'Săptămânal', 'De două ori pe s�
 					</div>
 				</form>
 
-				<div id="b2b-success" class="mt-10 hidden rounded-2xl border border-lime bg-secondary p-8 text-center">
+				<div id="b2b-success" class="relative mt-10 hidden overflow-hidden rounded-2xl border border-lime bg-secondary p-8 text-center">
+					<Icons name="check" class="pointer-events-none absolute -bottom-[2.625rem] -right-[2.625rem] size-42 text-primary opacity-5 blur-[2px]" />
 					<span class="mx-auto flex size-12 items-center justify-center rounded-full bg-lime text-lime-foreground">
 						<Icons name="check" class="size-6" />
 					</span>

@@ -17,8 +17,11 @@ const featured = products.filter((p) => p.data.featured).slice(0, 8);
 const sectionProducts = products.slice(0, 4);
 
 const heroImage = await import('../assets/products/capsuni2.jpeg').then((m) => m.default);
+const heroImageRatio = (heroImage.width * 3) / heroImage.height;
 const caiseLada = await import('../assets/products/caise-lada.jpeg').then((m) => m.default);
 const rosii = await import('../assets/products/rosii.jpeg').then((m) => m.default);
+const prune = await import('../assets/products/prune.jpeg').then((m) => m.default);
+const pruneRatio = (prune.width * 3) / prune.height;
 const zmeura = await import('../assets/products/zmeura.jpeg').then((m) => m.default);
 const mereVerzi = await import('../assets/products/mere-verzi.jpeg').then((m) => m.default);
 const struguriVerzi = await import('../assets/products/struguri-verzi.jpeg').then((m) => m.default);
@@ -210,7 +213,8 @@ const faqs = [
 				<SectionHeading eyebrow="De ce PrimaFresh?" title="Un furnizor de încredere, din apropiere" align="center" />
 				<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 					{trustCards.map((c, i) => (
-						<div data-animate="up" data-animate-delay={i * 0.08} class="rounded-xl border border-border bg-white p-6">
+						<div data-animate="up" data-animate-delay={i * 0.08} class="relative overflow-hidden rounded-xl border border-border bg-white p-6">
+							<Icons name={c.icon} class="pointer-events-none absolute -bottom-[2.625rem] -right-[2.625rem] size-42 text-primary opacity-5 blur-[2px]" />
 							<span class="flex size-12 items-center justify-center rounded-full bg-primary text-white">
 								<Icons name={c.icon} class="size-6" />
 							</span>
@@ -223,18 +227,28 @@ const faqs = [
 		</section>
 
 		<!-- CATEGORIES -->
-		<section class="bg-white">
-			<div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20 lg:px-8">
-				<SectionHeading eyebrow="Categorii" title="Alege ce ai nevoie" intro="De la legume românești și verdețuri proaspete până la fructe de sezon și produse din import, găsești tot ce ai nevoie pentru o masă bună." />
+		<section class="relative overflow-hidden bg-white">
+			<div class="absolute inset-x-0 bottom-0 overflow-hidden" style={`aspect-ratio: ${heroImageRatio}`} aria-hidden="true">
+				<img
+					src={heroImage.src}
+					alt=""
+					class="size-full object-cover object-center grayscale opacity-30"
+				/>
+				<div class="absolute inset-0 bg-lime/5 mix-blend-color"></div>
+				<div class="absolute inset-0 bg-[linear-gradient(to_right,transparent_25%,white_75%)]"></div>
+			</div>
+			<div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20 lg:px-8">
+				<SectionHeading eyebrow="Categorii" title="Alege ce ai nevoie" intro="De la legume românești și verdețuri proaspete până la fructe de sezon și produse din import, găsești tot ce ai nevoie pentru o masă bună." align="right" />
 				<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 					{categories.map((c, i) => (
 						<a
 							href={`/produse#${c.slug}`}
 							data-animate="up"
 							data-animate-delay={i * 0.08}
-							class="group relative flex h-72 flex-col justify-between overflow-hidden rounded-xl border border-border bg-secondary p-6 transition-shadow hover:shadow-lg hover:shadow-green-950/5"
+							class="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-secondary p-6 transition-shadow hover:shadow-lg hover:shadow-green-950/5"
 						>
 							<img src={c.image} alt="" aria-hidden="true" loading="lazy" class={`absolute inset-0 size-full object-cover opacity-25 transition-transform duration-300 group-hover:scale-105 ${i % 2 === 0 ? '' : 'opacity-20'}`} />
+							<Icons name={c.icon} class="pointer-events-none absolute -bottom-[2.625rem] -right-[2.625rem] size-42 text-primary opacity-5 blur-[2px]" />
 							<div class="relative">
 								<div class="flex items-center gap-2.5">
 									<span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
@@ -264,7 +278,8 @@ const faqs = [
 					intro="Pregătim comanda cu grijă și o livrăm la adresa ta, în Bacău și în localitățile din apropiere."
 				/>
 				<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-					<div data-animate="up" class="rounded-xl border border-border bg-white p-6">
+					<div data-animate="up" class="relative overflow-hidden rounded-xl border border-border bg-white p-6">
+						<Icons name="mappin" class="pointer-events-none absolute -bottom-[2.625rem] -right-[2.625rem] size-42 text-primary opacity-5 blur-[2px]" />
 						<span class="flex size-12 items-center justify-center rounded-full bg-primary text-white">
 							<Icons name="mappin" class="size-6" />
 						</span>
@@ -273,7 +288,8 @@ const faqs = [
 							Livrăm în Bacău și în localitățile din apropiere. Verificăm adresa ta atunci când confirmăm comanda.
 						</p>
 					</div>
-					<div data-animate="up" data-animate-delay="0.08" class="rounded-xl border border-border bg-white p-6">
+					<div data-animate="up" data-animate-delay="0.08" class="relative overflow-hidden rounded-xl border border-border bg-white p-6">
+						<Icons name="check" class="pointer-events-none absolute -bottom-[2.625rem] -right-[2.625rem] size-42 text-primary opacity-5 blur-[2px]" />
 						<span class="flex size-12 items-center justify-center rounded-full bg-primary text-white">
 							<Icons name="check" class="size-6" />
 						</span>
@@ -282,7 +298,8 @@ const faqs = [
 							Îți confirmăm disponibilitatea produselor, costul și intervalul de livrare înainte să plece comanda.
 						</p>
 					</div>
-					<div data-animate="up" data-animate-delay="0.16" class="rounded-xl border border-border bg-white p-6">
+					<div data-animate="up" data-animate-delay="0.16" class="relative overflow-hidden rounded-xl border border-border bg-white p-6">
+						<Icons name="clock" class="pointer-events-none absolute -bottom-[2.625rem] -right-[2.625rem] size-42 text-primary opacity-5 blur-[2px]" />
 						<span class="flex size-12 items-center justify-center rounded-full bg-primary text-white">
 							<Icons name="clock" class="size-6" />
 						</span>
@@ -291,7 +308,8 @@ const faqs = [
 							Selectăm și pregătim produsele cu grijă, ca să ajungă cât mai proaspete la tine.
 						</p>
 					</div>
-					<div data-animate="up" data-animate-delay="0.24" class="rounded-xl border border-border bg-white p-6">
+					<div data-animate="up" data-animate-delay="0.24" class="relative overflow-hidden rounded-xl border border-border bg-white p-6">
+						<Icons name="whatsapp" class="pointer-events-none absolute -bottom-[2.625rem] -right-[2.625rem] size-42 text-primary opacity-5 blur-[2px]" />
 						<span class="flex size-12 items-center justify-center rounded-full bg-primary text-white">
 							<Icons name="whatsapp" class="size-6" />
 						</span>
@@ -380,18 +398,29 @@ const faqs = [
 		</section>
 
 		<!-- WHY PRIMAFRESH -->
-		<section class="bg-white">
-			<div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20 lg:px-8">
+		<section class="relative overflow-hidden bg-white">
+			<div class="absolute inset-x-0 bottom-0 overflow-hidden" style={`aspect-ratio: ${pruneRatio}`} aria-hidden="true">
+				<img
+					src={prune.src}
+					alt=""
+					class="size-full object-cover object-center grayscale opacity-30"
+				/>
+				<div class="absolute inset-0 bg-lime/5 mix-blend-color"></div>
+				<div class="absolute inset-0 bg-[linear-gradient(to_right,white_25%,transparent_75%)]"></div>
+			</div>
+			<div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20 lg:px-8">
 				<SectionHeading eyebrow="De ce noi?" title="De ce să alegi PrimaFresh?" align="center" />
 				<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
 					{why.map((w, i) => (
-						<div data-animate="up" data-animate-delay={i * 0.08} class="rounded-xl border border-border bg-white p-6">
-							<span class="flex size-12 items-center justify-center rounded-full bg-lime/20 text-primary">
-								<Icons name={w.icon} class="size-6" />
-							</span>
-							<p class="mt-3 text-sm font-extrabold text-lime-foreground">0{i + 1}</p>
-							<h3 class="mt-1 text-lg font-extrabold text-foreground">{w.title}</h3>
-							<p class="mt-1 text-sm font-bold text-primary">{w.subtitle}</p>
+						<div data-animate="up" data-animate-delay={i * 0.08} class="relative overflow-hidden rounded-xl border border-border bg-white p-6">
+							<Icons name={w.icon} class="pointer-events-none absolute -bottom-[2.625rem] -right-[2.625rem] size-42 text-primary opacity-5 blur-[2px]" />
+							<div class="flex items-center gap-3">
+								<span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-lime/20 text-primary">
+									<Icons name={w.icon} class="size-6" />
+								</span>
+								<h3 class="text-lg font-extrabold text-foreground">{w.title}</h3>
+							</div>
+							<p class="mt-3 text-sm font-bold text-primary">{w.subtitle}</p>
 							<p class="mt-1.5 text-sm font-medium leading-snug text-muted-foreground">{w.text}</p>
 						</div>
 					))}
@@ -405,7 +434,8 @@ const faqs = [
 				<SectionHeading eyebrow="Simplu și rapid" title="Cum comanzi?" align="center" />
 				<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 					{steps.map((s, i) => (
-						<div data-animate="up" data-animate-delay={i * 0.1} class="rounded-xl bg-white p-6">
+						<div data-animate="up" data-animate-delay={i * 0.1} class="relative overflow-hidden rounded-xl bg-white p-6">
+							<Icons name={s.icon} class="pointer-events-none absolute -bottom-[2.625rem] -right-[2.625rem] size-42 text-primary opacity-5 blur-[2px]" />
 							<div class="flex items-center gap-3">
 								<span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-white">
 									<Icons name={s.icon} class="size-6" />
