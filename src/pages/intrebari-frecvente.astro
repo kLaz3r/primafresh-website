@@ -38,12 +38,23 @@ const faqs = [
 		a: 'Te contactăm pentru a discuta o alternativă sau, în funcție de situație, ajustăm comanda.',
 	},
 ];
+
+const faqSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: faqs.map((f) => ({
+		'@type': 'Question',
+		name: f.q,
+		acceptedAnswer: { '@type': 'Answer', text: f.a },
+	})),
+};
 ---
 
 <Layout
-	title="Întrebări frecvente · PrimaFresh"
+	title="Întrebări frecvente"
 	description="Răspunsuri la întrebările frecvente despre livrare, produse și comenzi PrimaFresh în Bacău."
 >
+	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 	<main>
 		<section class="border-b border-border bg-secondary">
 			<div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">

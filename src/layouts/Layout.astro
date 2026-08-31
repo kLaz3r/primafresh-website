@@ -4,6 +4,7 @@ import Footer from '@/components/Footer.astro';
 import StickyWhatsApp from '@/components/StickyWhatsApp.astro';
 import { site } from '@/data/site';
 import '../styles/global.css';
+import defaultOgImage from '../assets/products/caise-lada.jpeg';
 
 interface Props {
 	title: string;
@@ -13,20 +14,69 @@ interface Props {
 
 const { title, description = '', image } = Astro.props;
 const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
+const canonicalURL = new URL(Astro.url.pathname, site.domain).href;
+const ogImage = image ? new URL(image, site.domain).href : new URL(defaultOgImage.src, site.domain).href;
+
+const organizationSchema = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'Organization',
+			'@id': `${site.domain}/#organization`,
+			name: site.name,
+			url: site.domain,
+			logo: { '@type': 'ImageObject', url: `${site.domain}/images/primafresh-logo.svg` },
+			image: `${site.domain}/images/primafresh-logo.svg`,
+			email: site.contactEmail,
+			telephone: site.phone,
+			sameAs: [`https://wa.me/${site.whatsappNumber}`],
+		},
+		{
+			'@type': 'WebSite',
+			'@id': `${site.domain}/#website`,
+			url: site.domain,
+			name: site.name,
+			publisher: { '@id': `${site.domain}/#organization` },
+			inLanguage: 'ro-RO',
+		},
+		{
+			'@type': 'GroceryStore',
+			'@id': `${site.domain}/#store`,
+			name: site.name,
+			url: site.domain,
+			image: `${site.domain}/images/primafresh-logo.svg`,
+			telephone: site.phone,
+			email: site.orderEmail,
+			priceRange: '$$',
+			address: { '@type': 'PostalAddress', addressLocality: site.location, addressCountry: 'RO' },
+			areaServed: { '@type': 'Place', name: site.deliveryArea },
+			parentOrganization: { '@id': `${site.domain}/#organization` },
+		},
+	],
+};
 ---
 
 <html lang="ro">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/images/primafresh-logo.svg" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
+		<meta name="robots" content="index, follow, max-image-preview:large" />
+		<link rel="canonical" href={canonicalURL} />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="ro_RO" />
+		<meta property="og:site_name" content={site.name} />
 		<meta property="og:title" content={fullTitle} />
 		<meta property="og:description" content={description} />
-		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content={site.name} />
-		{image && <meta property="og:image" content={new URL(image, site.domain).href} />}
+		<meta property="og:image" content={ogImage} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={fullTitle} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+		<script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
 		<title>{fullTitle}</title>
 	</head>
 	<body>
