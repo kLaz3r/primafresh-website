@@ -14,7 +14,7 @@ const { data } = product;
 const available = data.availability !== 'Indisponibil momentan';
 ---
 
-<div data-animate="up" data-animate-delay={animateDelay || undefined} class="flex flex-col overflow-hidden rounded-xl border border-border bg-white transition-shadow hover:shadow-lg hover:shadow-green-950/5">
+<div data-animate="up" data-animate-delay={animateDelay || undefined} class="flex flex-col overflow-hidden rounded-xl border border-border bg-white shadow-sm shadow-green-950/10 transition-shadow hover:shadow-lg hover:shadow-green-950/5">
 	<a href={`/produs/${product.id}`} class="group relative block aspect-[4/3] overflow-hidden bg-secondary">
 		<Image
 			src={data.image}

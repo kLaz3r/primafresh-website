@@ -137,16 +137,16 @@ const faqs = [
 			<div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-2 lg:gap-16 lg:py-24 lg:px-8">
 				<div class="text-center lg:text-left">
 					<p data-animate="up" class="text-sm font-bold uppercase tracking-widest text-primary">Fructe și legume proaspete</p>
-					<h1 data-animate="up" data-animate-delay="0.08" class="mt-4 text-6xl font-extrabold leading-tight tracking-tight text-foreground lg:text-6xl">
+					<h1 data-animate="up" data-animate-delay="0.08" class="mt-4 text-4xl font-extrabold leading-tight tracking-tight text-foreground lg:text-6xl">
 						Tu alegi.
-						<span class="mt-1 block font-accent text-5xl font-normal text-primary lg:text-5xl">
+						<span class="mt-1 block font-accent text-3xl font-normal text-primary lg:text-5xl">
 							Noi avem grijă să ajungă proaspăt
-							<strong class="block text-6xl font-bold underline decoration-lime decoration-4 underline-offset-8 lg:text-6xl">
+							<strong class="block text-4xl font-bold underline decoration-lime decoration-4 underline-offset-8 lg:text-6xl">
 								la tine.
 							</strong>
 						</span>
 					</h1>
-					<p data-animate="up" data-animate-delay="0.16" class="mx-auto mt-6 max-w-xl text-xl leading-relaxed text-muted-foreground lg:mx-0 lg:text-lg">
+					<p data-animate="up" data-animate-delay="0.16" class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground lg:mx-0 lg:text-lg">
 						Fructe și legume atent selecționate, de la producători locali și din import, livrate direct la adresa ta în
 						Bacău și în localitățile din apropiere.
 					</p>
@@ -212,7 +212,7 @@ const faqs = [
 				<SectionHeading eyebrow="De ce PrimaFresh?" title="Un furnizor de încredere, din apropiere" align="center" />
 				<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 					{trustCards.map((c, i) => (
-						<div data-animate="up" data-animate-delay={i * 0.08} class="relative overflow-hidden rounded-xl border border-border bg-white p-6">
+						<div data-animate="up" data-animate-delay={i * 0.08} class="relative overflow-hidden rounded-xl border border-border bg-white p-6 shadow-sm shadow-green-950/10">
 							<Icons name={c.icon} class="pointer-events-none absolute -bottom-[2.625rem] -right-[2.625rem] size-42 text-primary opacity-5 blur-[2px]" />
 							<span class="flex size-12 items-center justify-center rounded-full bg-primary text-white">
 								<Icons name={c.icon} class="size-6" />
@@ -227,7 +227,7 @@ const faqs = [
 
 		<!-- CATEGORIES -->
 		<section class="relative overflow-hidden bg-white">
-			<div class="absolute inset-x-0 bottom-0 overflow-hidden" style={`aspect-ratio: ${heroImageRatio}`} aria-hidden="true">
+			<div class="absolute inset-x-0 bottom-0 hidden overflow-hidden lg:block" style={`aspect-ratio: ${heroImageRatio}`} aria-hidden="true">
 				<img
 					src={heroImage.src}
 					alt=""
@@ -244,7 +244,7 @@ const faqs = [
 							href={`/produse#${c.slug}`}
 							data-animate="up"
 							data-animate-delay={i * 0.08}
-							class="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-secondary p-6 transition-shadow hover:shadow-lg hover:shadow-green-950/5"
+							class="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-secondary p-6 shadow-sm shadow-green-950/10 transition-shadow hover:shadow-lg hover:shadow-green-950/5"
 						>
 							<img src={c.image} alt="" aria-hidden="true" loading="lazy" class={`absolute inset-0 size-full object-cover opacity-25 transition-transform duration-300 group-hover:scale-105 ${i % 2 === 0 ? '' : 'opacity-20'}`} />
 							<Icons name={c.icon} class="pointer-events-none absolute -bottom-[2.625rem] -right-[2.625rem] size-42 text-primary opacity-5 blur-[2px]" />
@@ -265,6 +265,7 @@ const faqs = [
 					))}
 				</div>
 			</div>
+			<div class="h-0.5 bg-gradient-to-r from-primary to-secondary lg:hidden" aria-hidden="true"></div>
 		</section>
 
 		<!-- DELIVERY -->
@@ -277,7 +278,7 @@ const faqs = [
 					intro="Pregătim comanda cu grijă și o livrăm la adresa ta, în Bacău și în localitățile din apropiere."
 				/>
 				<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-					<div data-animate="up" class="relative overflow-hidden rounded-xl border border-border bg-white p-6">
+					<div data-animate="up" class="relative overflow-hidden rounded-xl border border-border bg-white p-6 shadow-sm shadow-green-950/10">
 						<Icons name="mappin" class="pointer-events-none absolute -bottom-[2.625rem] -right-[2.625rem] size-42 text-primary opacity-5 blur-[2px]" />
 						<span class="flex size-12 items-center justify-center rounded-full bg-primary text-white">
 							<Icons name="mappin" class="size-6" />
@@ -287,7 +288,7 @@ const faqs = [
 							Livrăm în Bacău și în localitățile din apropiere. Verificăm adresa ta atunci când confirmăm comanda.
 						</p>
 					</div>
-					<div data-animate="up" data-animate-delay="0.08" class="relative overflow-hidden rounded-xl border border-border bg-white p-6">
+					<div data-animate="up" data-animate-delay="0.08" class="relative overflow-hidden rounded-xl border border-border bg-white p-6 shadow-sm shadow-green-950/10">
 						<Icons name="check" class="pointer-events-none absolute -bottom-[2.625rem] -right-[2.625rem] size-42 text-primary opacity-5 blur-[2px]" />
 						<span class="flex size-12 items-center justify-center rounded-full bg-primary text-white">
 							<Icons name="check" class="size-6" />
@@ -297,7 +298,7 @@ const faqs = [
 							Îți confirmăm disponibilitatea produselor, costul și intervalul de livrare înainte să plece comanda.
 						</p>
 					</div>
-					<div data-animate="up" data-animate-delay="0.16" class="relative overflow-hidden rounded-xl border border-border bg-white p-6">
+					<div data-animate="up" data-animate-delay="0.16" class="relative overflow-hidden rounded-xl border border-border bg-white p-6 shadow-sm shadow-green-950/10">
 						<Icons name="clock" class="pointer-events-none absolute -bottom-[2.625rem] -right-[2.625rem] size-42 text-primary opacity-5 blur-[2px]" />
 						<span class="flex size-12 items-center justify-center rounded-full bg-primary text-white">
 							<Icons name="clock" class="size-6" />
@@ -307,7 +308,7 @@ const faqs = [
 							Selectăm și pregătim produsele cu grijă, ca să ajungă cât mai proaspete la tine.
 						</p>
 					</div>
-					<div data-animate="up" data-animate-delay="0.24" class="relative overflow-hidden rounded-xl border border-border bg-white p-6">
+					<div data-animate="up" data-animate-delay="0.24" class="relative overflow-hidden rounded-xl border border-border bg-white p-6 shadow-sm shadow-green-950/10">
 						<Icons name="whatsapp" class="pointer-events-none absolute -bottom-[2.625rem] -right-[2.625rem] size-42 text-primary opacity-5 blur-[2px]" />
 						<span class="flex size-12 items-center justify-center rounded-full bg-primary text-white">
 							<Icons name="whatsapp" class="size-6" />
@@ -361,7 +362,7 @@ const faqs = [
 			<div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20 lg:px-8">
 				<div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
 					<div data-animate="left">
-						<h2 class="text-5xl font-extrabold tracking-tight">Susținem producătorii locali</h2>
+						<h2 class="text-3xl font-extrabold tracking-tight sm:text-5xl">Susținem producătorii locali</h2>
 						<p class="mt-5 text-xl leading-relaxed text-white/85">
 							Credem că produsele bune încep cu oameni care pun grijă în ceea ce fac. De aceea, colaborăm cu producători
 							locali și alegem produse românești ori de câte ori acestea sunt disponibile și se ridică la standardele
@@ -398,7 +399,7 @@ const faqs = [
 
 		<!-- WHY PRIMAFRESH -->
 		<section class="relative overflow-hidden bg-white">
-			<div class="absolute inset-x-0 bottom-0 overflow-hidden" style={`aspect-ratio: ${pruneRatio}`} aria-hidden="true">
+			<div class="absolute inset-x-0 bottom-0 hidden overflow-hidden lg:block" style={`aspect-ratio: ${pruneRatio}`} aria-hidden="true">
 				<img
 					src={prune.src}
 					alt=""
@@ -411,7 +412,7 @@ const faqs = [
 				<SectionHeading eyebrow="De ce noi?" title="De ce să alegi PrimaFresh?" align="center" />
 				<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
 					{why.map((w, i) => (
-						<div data-animate="up" data-animate-delay={i * 0.08} class="relative overflow-hidden rounded-xl border border-border bg-white p-6">
+						<div data-animate="up" data-animate-delay={i * 0.08} class="relative overflow-hidden rounded-xl border border-border bg-white p-6 shadow-sm shadow-green-950/10">
 							<Icons name={w.icon} class="pointer-events-none absolute -bottom-[2.625rem] -right-[2.625rem] size-42 text-primary opacity-5 blur-[2px]" />
 							<div class="flex items-center gap-3">
 								<span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-lime/20 text-primary">
@@ -425,6 +426,7 @@ const faqs = [
 					))}
 				</div>
 			</div>
+			<div class="h-0.5 bg-gradient-to-r from-primary to-secondary lg:hidden" aria-hidden="true"></div>
 		</section>
 
 		<!-- HOW TO ORDER -->
@@ -433,7 +435,7 @@ const faqs = [
 				<SectionHeading eyebrow="Simplu și rapid" title="Cum comanzi?" align="center" />
 				<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 					{steps.map((s, i) => (
-						<div data-animate="up" data-animate-delay={i * 0.1} class="relative overflow-hidden rounded-xl bg-white p-6">
+						<div data-animate="up" data-animate-delay={i * 0.1} class="relative overflow-hidden rounded-xl bg-white p-6 shadow-sm shadow-green-950/10">
 							<Icons name={s.icon} class="pointer-events-none absolute -bottom-[2.625rem] -right-[2.625rem] size-42 text-primary opacity-5 blur-[2px]" />
 							<div class="flex items-center gap-3">
 								<span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-white">
@@ -457,9 +459,9 @@ const faqs = [
 		<!-- DIRECT ORDERING -->
 		<section class="bg-white">
 			<div class="mx-auto max-w-7xl px-4 py-16 text-center sm:px-6 lg:py-20 lg:px-8">
-				<h2 data-animate="up" class="text-5xl font-extrabold tracking-tight text-foreground">
+				<h2 data-animate="up" class="text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl">
 					Vrei să comanzi rapid?
-					<span class="block font-accent text-4xl font-normal text-primary">Trimite-ne un mesaj, noi ne ocupăm de restul.</span>
+					<span class="block font-accent text-2xl font-normal text-primary sm:text-4xl">Trimite-ne un mesaj, noi ne ocupăm de restul.</span>
 				</h2>
 				<p data-animate="up" data-animate-delay="0.1" class="mx-auto mt-5 max-w-2xl text-xl leading-relaxed text-muted-foreground">
 					Trimite-ne un mesaj pe WhatsApp cu produsele și cantitățile dorite. Îți confirmăm disponibilitatea, prețul și
@@ -486,7 +488,7 @@ const faqs = [
 			<div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20 lg:px-8">
 				<div class="grid items-center gap-10 rounded-2xl bg-primary p-8 text-white sm:p-12 lg:grid-cols-2 lg:gap-14">
 					<div data-animate="left">
-						<h2 class="text-5xl font-extrabold tracking-tight">
+						<h2 class="text-3xl font-extrabold tracking-tight sm:text-5xl">
 							Ai o afacere? Noi ne ocupăm de aprovizionare.
 						</h2>
 						<p class="mt-5 text-xl leading-relaxed text-white/85">
@@ -547,7 +549,7 @@ const faqs = [
 		<section class="bg-lime">
 			<div class="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:py-20 lg:px-8">
 				<p data-animate="up" class="text-base font-bold uppercase tracking-widest text-lime-foreground">PrimaFresh</p>
-				<h2 data-animate="up" data-animate-delay="0.1" class="mt-4 text-6xl font-extrabold tracking-tight text-lime-foreground">
+				<h2 data-animate="up" data-animate-delay="0.1" class="mt-4 text-4xl font-extrabold tracking-tight text-lime-foreground sm:text-6xl">
 					Tu alegi. Noi livrăm prospețimea.
 				</h2>
 				<div data-animate="up" data-animate-delay="0.2" class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
